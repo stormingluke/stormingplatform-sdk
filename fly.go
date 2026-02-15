@@ -142,7 +142,7 @@ func (m *StormingplatformSdk) FlyPullPush(
 	// +default="latest"
 	tag string,
 ) (string, error) {
-	return dag.Container().
+	return dag.Container(dagger.ContainerOpts{Platform: DeployPlatform}).
 		From(sourceImage).
 		WithRegistryAuth("registry.fly.io", "x", flyToken).
 		Publish(ctx, fmt.Sprintf("registry.fly.io/%s:%s", appName, tag))

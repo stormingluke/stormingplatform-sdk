@@ -14,6 +14,7 @@ import (
 const (
 	GoBuilderImage  = "golang:1.25"
 	DebianSlimImage = "debian:bookworm-slim"
+	DeployPlatform  = dagger.Platform("linux/amd64")
 )
 
 type StormingplatformSdk struct {
